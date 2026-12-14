@@ -1,0 +1,51 @@
+{
+  "title": "Part demos",
+  "scenes": [
+    {
+      "id": "demo-rings-on-axis",
+      "name": "Rings on an axis",
+      "claim": { "en": "Five rings on a dotted axis with end dots: one in ink, three pale, one dotted." },
+      "relation": "demo-rings",
+      "family": "flat",
+      "space": "flat",
+      "demo": true,
+      "parts": [
+        { "kind": "axis", "name": "axis", "from": [230, 70], "to": [230, 460] },
+        { "kind": "ring", "name": "ring-1", "at": [230, 205], "r": [168, 71], "role": "ink" },
+        { "kind": "ring", "name": "ring-2", "at": [230, 247], "r": [150, 64], "role": "pale" },
+        { "kind": "ring", "name": "ring-3", "at": [230, 286], "r": [128, 55], "role": "pale" },
+        { "kind": "ring", "name": "ring-4", "at": [230, 320], "r": [110, 47], "role": "pale" },
+        { "kind": "ring", "name": "ring-5", "at": [230, 358], "r": [97, 42], "role": "dotted" }
+      ]
+    },
+    {
+      "id": "demo-lobes",
+      "name": "Lobes",
+      "claim": { "en": "Three lobes 120 degrees apart meet at one point; two dotted axes with end dots run along two of them." },
+      "relation": "demo-lobes",
+      "family": "flat",
+      "space": "flat",
+      "demo": true,
+      "parts": [
+        { "kind": "lobe", "name": "lobe-1", "at": [230, 280], "length": 150, "width": 80, "turn": 0 },
+        { "kind": "lobe", "name": "lobe-2", "at": [230, 280], "length": 150, "width": 80, "turn": 120 },
+        { "kind": "lobe", "name": "lobe-3", "at": [230, 280], "length": 150, "width": 80, "turn": 240 },
+        { "kind": "axis", "name": "axis-1", "from": [230, 80], "to": [230, 470] },
+        { "kind": "axis", "name": "axis-2", "from": [394.5, 185], "to": [65.5, 375] }
+      ]
+    },
+    {
+      "id": "demo-nested-cubes",
+      "name": "Nested cubes",
+      "claim": { "en": "A solid cube of edge 0.4 sits inside a pale wire cube of edge 0.9." },
+      "relation": "demo-cubes",
+      "family": "box",
+      "space": "iso",
+      "demo": true,
+      "parts": [
+        { "kind": "box", "name": "outer", "size": 0.9, "look": "wire" },
+        { "kind": "box", "name": "inner", "size": 0.4 }
+      ]
+    }
+  ]
+}

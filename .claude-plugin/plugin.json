@@ -1,0 +1,14 @@
+{
+  "name": "illustration",
+  "version": "0.3.0",
+  "description": "Line illustrations, drawn from named parts by a fixed renderer, as SVGs or straight into Figma.",
+  "author": {
+    "name": "Serhat"
+  },
+  "keywords": [
+    "illustration",
+    "svg",
+    "figma",
+    "skill"
+  ]
+}

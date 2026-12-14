@@ -1,0 +1,120 @@
+{
+  "title": "References",
+  "scenes": [
+    {
+      "id": "ref-shared-source",
+      "name": "Shared source",
+      "title": "Accountability",
+      "claim": {
+        "en": "Three separate versions link back to the same source point.",
+        "tr": "Üç ayrı sürüm aynı kaynak noktasına geri bağlanıyor."
+      },
+      "relation": "trace-back",
+      "family": "box",
+      "space": "iso",
+      "reference": true,
+      "allow": [["core-edge-3", "container-front-edge-1"]],
+      "parts": [
+        { "kind": "container", "name": "container" },
+        { "kind": "box", "name": "core", "at": [0, 0, -0.322], "size": 0.288 },
+        { "kind": "marker", "name": "source", "at": "core.top", "type": "grid" },
+        { "kind": "link", "name": "link-1", "from": [-0.144, 0.053, 0.4], "to": "core.top" },
+        { "kind": "link", "name": "link-2", "from": [0.288, -0.202, 0.3], "to": "core.top" },
+        { "kind": "link", "name": "link-3", "from": [-0.093, 0.072, 0.05], "to": "core.top" },
+        { "kind": "plane", "name": "surface-1", "at": [-0.169, -0.005, 0.4], "size": [0.262, 0.245] },
+        { "kind": "plane", "name": "surface-2", "at": [0.263, -0.26, 0.3], "size": [0.262, 0.245] },
+        { "kind": "plane", "name": "surface-3", "at": [-0.118, 0.014, 0.05], "size": [0.262, 0.245] }
+      ]
+    },
+    {
+      "id": "ref-gates-in-a-row",
+      "name": "Gates in a row",
+      "title": "Accountability",
+      "claim": {
+        "en": "The audio piece passes through two control surfaces in a row; the opening marks the checkpoint.",
+        "tr": "Ses parçası art arda duran iki kontrol yüzeyinden geçiyor; açıklık denetim noktasını gösteriyor."
+      },
+      "relation": "sequence",
+      "family": "box",
+      "space": "iso",
+      "reference": true,
+      "parts": [
+        { "kind": "container", "name": "container" },
+        { "kind": "gate", "name": "gate-1", "at": [-0.189, 0, -0.009], "size": [0.672, 0.626], "opening": [0.336, 0.305], "drop": 0.015 },
+        { "kind": "gate", "name": "gate-2", "at": [0.155, 0, -0.009], "size": [0.672, 0.626], "opening": [0.336, 0.305], "drop": 0.015 },
+        { "kind": "box", "name": "piece", "at": [0.384104, 0, -0.024], "size": 0.191 }
+      ]
+    },
+    {
+      "id": "ref-twin-volumes",
+      "name": "Twin volumes",
+      "title": "Provenance",
+      "claim": {
+        "en": "The inner geometry of the first volume is rebuilt in a new carrier; the first volume stays in place.",
+        "tr": "İlk hacmin iç geometrisi yeni taşıyıcıda yeniden kuruluyor; ilk hacim yerinde kalıyor."
+      },
+      "relation": "echo",
+      "family": "box",
+      "space": "iso",
+      "reference": true,
+      "parts": [
+        { "kind": "box", "name": "source-guide", "at": [-0.4798, 0, 0], "size": 0.4798, "look": "ghost", "edges": false },
+        { "kind": "box", "name": "source-core", "at": [-0.4798, 0, 0], "size": 0.2399 },
+        { "kind": "link", "name": "source-spoke-1", "from": "source-guide.o1", "to": "source-core.o1" },
+        { "kind": "link", "name": "source-spoke-2", "from": "source-guide.o2", "to": "source-core.o2" },
+        { "kind": "link", "name": "source-spoke-3", "from": "source-guide.o3", "to": "source-core.o3" },
+        { "kind": "link", "name": "source-spoke-4", "from": "source-guide.o4", "to": "source-core.o4" },
+        { "kind": "link", "name": "source-spoke-5", "from": "source-guide.o5", "to": "source-core.o5" },
+        { "kind": "link", "name": "source-spoke-6", "from": "source-guide.o6", "to": "source-core.o6" },
+        { "kind": "link", "name": "source-core-back", "from": "source-core.centre", "to": "source-core.o3" },
+        { "kind": "box", "name": "target-guide", "at": [0.4798, 0, 0], "size": 0.4798, "look": "wire" },
+        { "kind": "link", "name": "match-1", "from": "source-guide.o2", "to": "target-guide.o1" },
+        { "kind": "link", "name": "match-2", "from": "source-guide.o4", "to": "target-guide.o5" },
+        { "kind": "box", "name": "target-core", "at": [0.4798, 0, 0], "size": 0.2399 }
+      ]
+    },
+    {
+      "id": "ref-matched-records",
+      "name": "Matched records",
+      "title": "Provenance",
+      "claim": {
+        "en": "The same position is marked on two separate records.",
+        "tr": "İki ayrı kayıtta aynı konum işaretli."
+      },
+      "relation": "match",
+      "family": "sphere",
+      "space": "globe",
+      "reference": true,
+      "view": { "origin": [230.61, 259.05], "focal": 836.2, "roll": 17.97, "tilt": 17.1 },
+      "parts": [
+        { "kind": "globe", "name": "a", "at": [154.2, 263.5], "r": 101.5, "lats": [-34.06, 0, 34.06], "count": 3, "step": 63.17, "turn": -22.09 },
+        { "kind": "globe", "name": "b", "at": [342.3, 250.1], "r": 65, "lats": [-34.06, 0, 34.06], "count": 3, "step": 63.17, "turn": -22.09 },
+        { "kind": "link", "name": "match", "from": "a@14.75,30.67", "to": "b@14.75,30.67", "bow": 0.1637 },
+        { "kind": "marker", "name": "source", "at": "a@14.75,30.67", "type": "source" },
+        { "kind": "marker", "name": "target", "at": "b@14.75,30.67", "type": "target" }
+      ]
+    },
+    {
+      "id": "ref-crossing-controls",
+      "name": "Crossing controls",
+      "title": "Accountability",
+      "claim": {
+        "en": "Two independent controls cross at one marked point.",
+        "tr": "İki bağımsız kontrol işaretli tek noktada kesişiyor."
+      },
+      "relation": "cross",
+      "family": "sphere",
+      "space": "globe",
+      "reference": true,
+      "view": { "origin": [230.8, 285.7], "focal": 1029, "roll": 18, "tilt": 15 },
+      "parts": [
+        { "kind": "globe", "name": "s", "at": [230.8, 285.7], "r": 157.9, "lines": "fine", "turn": 17.5 },
+        { "kind": "orbit", "name": "orbit-1", "on": "s", "r": 1.1433, "through": [10, 40], "turn": 0 },
+        { "kind": "orbit", "name": "orbit-2", "on": "s", "r": 1.1433, "through": [10, 40], "turn": 45.82 },
+        { "kind": "link", "name": "drop", "from": "s@10,40", "to": "s@10,40,1.1433" },
+        { "kind": "marker", "name": "source", "at": "s@10,40,1.1433", "type": "source" },
+        { "kind": "note", "name": "note", "at": "s@10,40,1.1433", "lines": [["Accuracy:", "99.9%"], ["Response:", "< 5 mins"], ["Incidents:", "0"]] }
+      ]
+    }
+  ]
+}

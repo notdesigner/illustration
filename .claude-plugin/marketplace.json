@@ -1,0 +1,14 @@
+{
+  "name": "illustration",
+  "owner": {
+    "name": "Serhat"
+  },
+  "plugins": [
+    {
+      "name": "illustration",
+      "source": "./",
+      "description": "Line illustrations, drawn from named parts by a fixed renderer, as SVGs or straight into Figma.",
+      "version": "0.3.0"
+    }
+  ]
+}

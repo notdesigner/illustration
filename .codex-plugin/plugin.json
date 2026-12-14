@@ -1,0 +1,23 @@
+{
+  "name": "illustration",
+  "version": "0.3.0",
+  "description": "Line illustrations, drawn from named parts by a fixed renderer, as SVGs or straight into Figma.",
+  "author": {
+    "name": "Serhat"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Illustration",
+    "shortDescription": "Line illustrations, drawn from named parts by a fixed renderer, as SVGs or straight into Figma.",
+    "developerName": "Serhat",
+    "category": "Design",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Make 5 illustrations for Moderation."
+    ]
+  }
+}

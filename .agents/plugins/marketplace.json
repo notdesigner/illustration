@@ -1,0 +1,20 @@
+{
+  "name": "illustration",
+  "interface": {
+    "displayName": "Illustration"
+  },
+  "plugins": [
+    {
+      "name": "illustration",
+      "source": {
+        "source": "url",
+        "url": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}
