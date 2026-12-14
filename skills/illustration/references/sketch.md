@@ -2,7 +2,7 @@
 
 The researchy look: the drawing shown together with how it is constructed. Thin pale lines run through real points of the figure and out to the edges of the frame, a small dot sits on the corners and centres they pass, and a few small numbers measure the figure (`*1`, `*2`, `30°`, `1 2 3`). The studio calls it flat, numbery, researchy; in the Figma file the two looks are the sections "Low Complexity" (the figure alone) and "High Complexity" (the figure with its sketch).
 
-Read this before writing a scene's `sketch`. The figure is written first, exactly as for a plain drawing, and has to pass every rule on its own; the sketch is added to a drawing that already says its sentence.
+Read this before writing a scene's `sketch`. Every reference in `examples/references.json` and every demo in `examples/demos.json` carries one, across all three spaces (`iso`, `globe`, `flat`); twelve of the references are the studio's own researchy sheet, rebuilt part for part. Render them with `--examples --shots` and look at them. The figure is written first, exactly as for a plain drawing, and has to pass every rule on its own; the sketch is added to a drawing that already says its sentence.
 
 ## Contents
 
@@ -17,7 +17,7 @@ Read this before writing a scene's `sketch`. The figure is written first, exactl
 
 ## When a set gets a sketch
 
-When the designer asks for it: "researchy", "sketchy", "numbery", "construction lines", "high complexity", "yapım çizgili", "sayılı". A set is one look: either every drawing has a `sketch` or none has.
+Always: it is the house style. Leave it out only when the designer asks for plain drawings ("sade", "plain", "low complexity", "çizgisiz"). A set is one look: either every drawing has a `sketch` or none has.
 
 The same set renders both ways. `--plain` leaves the sketch out, so the designer gets the low and the high version of one drawing from one scene:
 
@@ -48,7 +48,7 @@ node <skill>/scripts/render.mjs illustrations/moderation/scenes.json --plain --o
 }
 ```
 
-- **`lines`**, at most 10. Each is a point and a way to go: `[point, point]` (the line through both), `[point, "v"]` (vertical), `[point, "h"]` (horizontal) or `[point, degrees]` (counter-clockwise from the horizontal as seen: `30` and `-30` are the two floor directions of the `iso` space). The renderer runs every line to the edges of the frame, draws it behind the figure, so white faces cover it, and opens it where a label sits.
+- **`lines`**, at most 14. Each is a point and a way to go: `[point, point]` (the line through both), `[point, "v"]` (vertical), `[point, "h"]` (horizontal) or `[point, degrees]` (counter-clockwise from the horizontal as seen: `30` and `-30` are the two floor directions of the `iso` space). The renderer runs every line to the edges of the frame, draws it behind the figure, so white faces cover it, and opens it where a label sits.
 - **`dots`**, at most 30. Each is a point. `"core.o*"` is every numbered anchor of that name (`o1`…`o6`) that is not behind a later face: the corners you can see. A point named one by one that is behind a face is an error, not skipped.
 - **`labels`**, at most 6. `at` is a point, a pair of points (the label sits at their middle: the place for a length) or `[x, y]` in frame units (for an angle, which sits where two lines meet; find the place with `--points`). `side` is where the text goes from that point: `n`, `ne`, `e`, `se`, `s`, `sw`, `w`, `nw`, or `c` for on the point itself (a number in the middle of a white face). Default `ne`. `text` is a measure and nothing else: an optional `*`, `×`, `+`, `-`, `<`, `>` or `≈`, a number, an optional `°` or `%`.
 
@@ -61,12 +61,13 @@ Every anchor `references/parts.md` lists for a part, and these, which exist for 
 | Space | Part | Anchors |
 |---|---|---|
 | `iso` | `container` | `centre`, `o1`…`o6` (its outline: top, right-top, right-bottom, bottom, left-bottom, left-top) |
+| `iso`, `flat` | `line` | `p1`…`pN` (its points, in order) |
 | `iso` | `box` | `near` (the corner toward the viewer, where its three inner edges meet), beside `centre`, `top`, `bottom`, `left`, `right`, `o1`…`o6` |
 | `iso` | `plane` | `centre`, `c1`…`c4` |
 | `iso` | `gate` | `c1`…`c4` (its corners), `h1`…`h4` (the corners of its opening), beside `centre`, `opening` |
-| `flat` | `ring` | `centre`, `top`, `bottom`, `left`, `right` |
+| `flat` | `ring` | `centre`, `top`, `bottom`, `left`, `right`, and any point of its outline as `"ring@deg"` (degrees counter-clockwise from its right end: where two circles cross, say) |
 | `flat` | `lobe`, `axis`, `marker` | `tip`, `base`; `end-1`, `end-2`; `at` |
-| `globe` | `globe` | `centre`, `top`, `bottom`, `left`, `right` (where the outline is tallest and widest), and any point on it as `"a@lat,lon"` |
+| `globe` | `globe` | `centre`, `top`, `bottom`, `left`, `right` (where the outline is tallest and widest), `ne`, `se`, `sw`, `nw` (the outline at 45°), `q1`…`q4` (the corners of the square that holds the outline, from the top left, clockwise), and any point on it as `"a@lat,lon"` |
 | `globe` | `marker` | `at` |
 
 ## Choosing the lines
@@ -101,7 +102,7 @@ Each message starts with `scene <id>, sketch:` (while the sketch is read) or `sc
 
 | Message (abridged) | Usual fix |
 |---|---|
-| `lines holds N; at most 10` (also `dots`, 30, and `labels`, 6) | Keep the lines you can give a reason for. |
+| `lines holds N; at most 14` (also `dots`, 30, and `labels`, 6) | Keep the lines you can give a reason for. |
 | `line N: a point is named by a reference` | Name an anchor; a line through nothing is decoration. |
 | `"x.y" is not an anchor of this scene` | Read the anchors with `--check --points`. |
 | `lines N and M are the same line` | Drop one. |

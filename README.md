@@ -82,9 +82,9 @@ Provenance için 10 tane yap: https://www.figma.com/design/<file>/<name>
   section ("Provenance 2"); an earlier set is not overwritten.
 - To change a drawing, name it by its number: "2'de küpü küçült", "5'i at, yenisini üret". The new drawing
   takes the old one's place.
-- For the researchy look (thin construction lines through the figure, dots on its corners, small numbers
-  that measure it), ask for it: "Moderation için 5 tane, sketchy stilde". The same set also renders as
-  plain drawings, so one scene gives both the low and the high version.
+- Every drawing comes in the researchy look: thin construction lines through the figure, dots on its
+  corners, small numbers that measure it. For plain drawings, say so ("sade", "plain"). The same set
+  also renders as plain drawings, so one scene gives both the low and the high version.
 - When a drawing is wrong, say what is wrong with it. The assistant fixes it and writes the lesson into
   the skill (`references/verdicts.md`), so the same mistake is not drawn again.
 

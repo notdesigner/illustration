@@ -139,6 +139,17 @@ export function expandGlobe(scene) {
         anchors[`${name}.bottom`] = { x: at.x, y: at.y + r };
         anchors[`${name}.left`] = { x: at.x - r, y: at.y };
         anchors[`${name}.right`] = { x: at.x + r, y: at.y };
+        // The outline at 45 degrees, and the corners of the square that holds it: where a draughtsman measures a circle.
+        const k = r * Math.SQRT1_2;
+        anchors[`${name}.ne`] = { x: at.x + k, y: at.y - k };
+        anchors[`${name}.se`] = { x: at.x + k, y: at.y + k };
+        anchors[`${name}.sw`] = { x: at.x - k, y: at.y + k };
+        anchors[`${name}.nw`] = { x: at.x - k, y: at.y - k };
+        anchors[`${name}.q1`] = { x: at.x - r, y: at.y - r };
+        anchors[`${name}.q2`] = { x: at.x + r, y: at.y - r };
+        anchors[`${name}.q3`] = { x: at.x + r, y: at.y + r };
+        anchors[`${name}.q4`] = { x: at.x - r, y: at.y + r };
+        for (const k2 of ['top', 'bottom', 'left', 'right', 'ne', 'se', 'sw', 'nw', 'q1', 'q2', 'q3', 'q4']) points.push([`${name}.${k2}`, anchors[`${name}.${k2}`]]);
         own.push(item(face, 'face', 'spheres', { kind: 'curve', pts: silhouette(view, c, 360 / STEP_DEG), closed: true }));
         if (lines === 'none') break;
 

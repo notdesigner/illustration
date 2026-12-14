@@ -45,7 +45,7 @@ Two tones of line and one fill; no opacity anywhere. Depth comes from drawing or
 
 - One family per drawing: isometric blocks and planes, or globes, or flat rings and lobes. The space you pick enforces this.
 - Box scenes usually stand inside the dotted guide cube (`container`). It is the same in every drawing and gives scale and a stage. It is not required: a tall or wide figure may do without it.
-- The figure is large and calm: it fills most of the frame (the validator wants its long side between 55% and 90% of the frame width), uses few parts and leaves empty space. Two to five parts carry the idea; the reference scenes use 4 to 12 parts in all, counting links.
+- The figure is large and calm: it fills most of the frame (the validator wants its long side between 55% and 90% of the frame width), uses few parts and leaves empty space. Two to five parts carry the idea; the reference scenes use 4 to 13 parts in all, counting links.
 - Nothing is decorative. Every part is there because the sentence needs it.
 
 ## Markers and lobes

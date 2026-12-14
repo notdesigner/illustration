@@ -31,6 +31,7 @@ export function expandFlat(scene) {
   const id = scene?.id;
   const parts = Array.isArray(scene?.parts) ? scene.parts : [];
   const anchors = {};
+  const rings = {};
   const done = new Set();
   const owners = new Map();
   const items = [];
@@ -79,6 +80,10 @@ export function expandFlat(scene) {
         anchor('bottom', at(0, ry));
         anchor('left', at(-rx, 0));
         anchor('right', at(rx, 0));
+        rings[name] = (deg) => {
+          const a = (deg * Math.PI) / 180;
+          return at(rx * Math.cos(a), -ry * Math.sin(a));
+        };
         own.push(item(name, role, { kind: 'ellipse', c, rx, ry, turn }));
         break;
       }
@@ -114,6 +119,7 @@ export function expandFlat(scene) {
       }
       case 'line': {
         const pts = points();
+        pts.forEach((p, i) => anchor(`p${i + 1}`, p));
         const role = oneOf('role', STROKES, 'ink');
         const closed = closedFlag();
         if (pts.length === 2) checkApart(pts[0], pts[1], fail, 'the two points of pts are the same point');
@@ -151,7 +157,10 @@ export function expandFlat(scene) {
     done.add(name);
   });
 
+  // Besides its anchors, a ring names any point of its outline as "ring@deg": degrees counter-clockwise from its right end.
   const pointOf = (ref) => {
+    const m = /^([^@]+)@(-?\d+(?:\.\d+)?)$/.exec(ref);
+    if (m && Object.hasOwn(rings, m[1])) return rings[m[1]](Number(m[2]));
     if (!Object.hasOwn(anchors, ref)) throw new Error(`"${ref}" is not an anchor of this scene`);
     return anchors[ref];
   };

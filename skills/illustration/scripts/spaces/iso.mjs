@@ -36,7 +36,7 @@ function outlineOf(centre, half) {
 
 /** The looks of the guide cube: which of its lines are drawn, and how. `ticks` is the studio's first drawing; the
  *  others are the same cube in the same pen, so that a set of box scenes does not stand on one identical stage. */
-export const CONTAINER_LINES = ['ticks', 'dotted', 'solid', 'frame', 'corners'];
+export const CONTAINER_LINES = ['ticks', 'dotted', 'solid', 'frame', 'box', 'corners'];
 
 /** Back and front items of the container cube (edge 1, centred on the 3D origin), drawn as `lines` says. */
 function container(lines = 'ticks') {
@@ -51,14 +51,16 @@ function container(lines = 'ticks') {
   );
   if (lines === 'corners') return { back: [], front: ticks() };
   if (lines !== 'ticks') {
-    // every edge runs the whole way, corner to corner: all dotted, all solid, or a solid outline around dotted inner edges
+    // every edge runs the whole way, corner to corner: all dotted, all solid, a solid outline around dotted inner
+    // edges, or (box) a solid outline and front edges with the three back edges dotted: a glass box
     const inner = lines === 'solid' ? 'guide' : 'dotted';
     const outer = lines === 'dotted' ? 'dotted' : 'guide';
+    const near = lines === 'box' ? 'guide' : inner;
     return {
       back: [0, 2, 4].map((idx, i) => line(`container-back-edge-${i + 1}`, inner, c, out[idx], 'container-back')),
       front: [
         ...out.map((p, i) => line(`container-outline-${i + 1}`, outer, p, out[(i + 1) % 6], 'container-front')),
-        ...[3, 5, 1].map((idx, i) => line(`container-front-edge-${i + 1}`, inner, c, out[idx], 'container-front')),
+        ...[3, 5, 1].map((idx, i) => line(`container-front-edge-${i + 1}`, near, c, out[idx], 'container-front')),
       ],
     };
   }
@@ -125,7 +127,7 @@ export function expandIso(scene) {
         const size = required('size');
         if (Array.isArray(size) && size.length !== 3) throw fail('size must be a number or [sx, sy, sz]');
         const full = Array.isArray(size) ? size.map((n) => positive(n, 'size')) : Array(3).fill(positive(size, 'size'));
-        const look = oneOf('look', ['solid', 'wire', 'ghost'], 'solid');
+        const look = oneOf('look', ['solid', 'wire', 'ghost', 'glass'], 'solid');
         const c = at();
         const half = full.map((s) => s / 2);
         const out = outlineOf(c, half);
@@ -150,6 +152,14 @@ export function expandIso(scene) {
             const near = P([c[0] + half[0], c[1] + half[1], c[2] + half[2]]);
             [5, 1, 3].forEach((idx, i) => items.push(item(`${name}-edge-${i + 1}`, 'dotted', { kind: 'line', a: near, b: outPts[idx] })));
           }
+        } else if (look === 'glass') {
+          // A see-through block: ink outline and near edges, the three hidden edges dotted, no face.
+          const far = P([c[0] - half[0], c[1] - half[1], c[2] - half[2]]);
+          const near = P([c[0] + half[0], c[1] + half[1], c[2] + half[2]]);
+          items.push(item(`${name}-body`, 'ink', bodyShape));
+          [5, 1, 3].forEach((idx, i) => items.push(item(`${name}-edge-${i + 1}`, 'ink', { kind: 'line', a: near, b: outPts[idx] })));
+          [0, 2, 4].forEach((idx, i) => items.push(item(`${name}-edge-${i + 4}`, 'dotted', { kind: 'line', a: far, b: outPts[idx] })));
+          items.forEach((x, i) => items.slice(i + 1).forEach((y) => allow.push([x.name, y.name])));
         } else if (look === 'wire') {
           // All six inner edges: three from the far corner, three from the near corner (same screen point).
           const far = P([c[0] - half[0], c[1] - half[1], c[2] - half[2]]);
@@ -221,7 +231,9 @@ export function expandIso(scene) {
       case 'line': {
         const raw = required('pts');
         checkPointCount(raw, fail);
-        const pts = raw.map((p) => P(point(p, 'pts')));
+        const given = raw.map((p) => point(p, 'pts'));
+        given.forEach((p, i) => anchor(`p${i + 1}`, p));
+        const pts = given.map(P);
         if (pts.length === 2) checkApart(pts[0], pts[1], fail, 'the two points of pts are the same point');
         const role = oneOf('role', ['ink', 'pale', 'dotted'], 'ink');
         const closed = part.closed === undefined ? false : part.closed;

@@ -7,7 +7,7 @@ import { coveringFace } from './occlude.mjs';
 import { SceneError } from '../spaces/common.mjs';
 
 /** How much a sketch may hold, and how its numbers are set. */
-export const SKETCH = { lines: 10, dots: 30, labels: 6, gap: 5, pad: 2.5, cap: 0.72, char: 0.55 };
+export const SKETCH = { lines: 14, dots: 30, labels: 6, gap: 5, pad: 2.5, cap: 0.72, char: 0.55 };
 /** A label is a measure, never a word: a multiple, an angle, a share or a count. */
 const MEASURE = /^[*×+\-<>≈]?\d+([.,]\d+)?(°|%)?$/;
 /** Where a label sits from its point; `c` is on the point itself, for a number on a white face. */

@@ -29,7 +29,7 @@ A part is a JSON object with a `kind`, an optional `name` and the options of tha
 - **Roles, not styles.** Each item carries a role: `ink` (the subject, darker line), `pale` (describes a form: grid, guide, wire), `dotted` (what is not physically there: axis, link, trace, boundary, the hidden half of an orbit), `face` (white surface with an ink outline that hides what is behind), `source` (filled marker), `target` (hollow marker), `grid` (small dot), `label` and `value` (the two text tones of a data note). Some kinds let you choose the role; the others fix it.
 - **`allow`.** A scene may list pairs of item names that are allowed to run along each other: `"allow": [["core-edge-3", "container-front-edge-1"]]`. Use it only when the coincidence is the point of the drawing (a reference does it once, where a block's front edge sits exactly on the guide cube's front edge). If you are tempted to add a pair to make an error go away, move the part instead.
 
-A scene's `sketch` (the researchy look) names points by the same anchors, plus a few that exist for it (`container.o1`…`o6`, `box.near`, a gate's `c1`…`c4` and `h1`…`h4`, a globe's `top`, `bottom`, `left`, `right`): `references/sketch.md`.
+A scene's `sketch` (the researchy look) names points by the same anchors, plus a few that exist for it (`container.o1`…`o6`, `box.near`, a gate's `c1`…`c4` and `h1`…`h4`, a line's `p1`…`pN`, a globe's `top`, `bottom`, `left`, `right`, `ne`…`nw`, `q1`…`q4`, a flat ring's `"ring@deg"`): `references/sketch.md`.
 
 ## The `iso` space
 
@@ -73,7 +73,7 @@ Stacked planes meet the same rule among themselves. Planes of one footprint `[w,
 
 ### `container`
 
-The dotted guide cube with ink corner ticks; the stage that gives box scenes their scale. One option besides `name`, `lines`: how the cube is drawn. `ticks` (default; dotted edges that stop short of the corners, ink corner ticks), `dotted` (all twelve visible lines dotted, corner to corner, no ticks), `solid` (the same lines as unbroken pale `guide` lines), `frame` (solid outline, dotted inner edges) or `corners` (the eighteen ink ticks only). Anything else: `lines must be one of ticks, dotted, solid, frame, corners`. Vary it across a set (three or more box scenes with the same look are rejected). At most one per scene (`only one container is allowed`). It is not required: a tall or wide figure may do without it, and then has to meet the size rule on its own.
+The dotted guide cube with ink corner ticks; the stage that gives box scenes their scale. One option besides `name`, `lines`: how the cube is drawn. `ticks` (default; dotted edges that stop short of the corners, ink corner ticks), `dotted` (all twelve visible lines dotted, corner to corner, no ticks), `solid` (the same lines as unbroken pale `guide` lines), `frame` (solid outline, dotted inner edges), `box` (solid outline and the three front edges, the three back edges dotted: a glass box) or `corners` (the eighteen ink ticks only). Anything else: `lines must be one of ticks, dotted, solid, frame, box, corners`. Vary it across a set (three or more box scenes with the same look are rejected). At most one per scene (`only one container is allowed`). It is not required: a tall or wide figure may do without it, and then has to meet the size rule on its own.
 
 It places itself: its three back edges are drawn before every other part, and its outline, its three front edges and its ticks after every other part, whatever its position in the list. So write it first. The front edges run from the frame centre to the bottom, upper-left and upper-right corners and are drawn over everything. The back edges, to the top, lower-right and lower-left corners, stop short of the centre as in the studio's drawing: the one to the top 5 frame units short, the two lower ones 22 short. They end at (230, 258.5), (249.1, 274.5) and (210.9, 274.5).
 
@@ -89,12 +89,12 @@ A block. Options:
 
 - `at`: centre point; default `[0, 0, 0]`.
 - `size`: required. A positive number (a cube) or `[sx, sy, sz]` of positive numbers (`size must be a positive number`).
-- `look`: `solid` (default; white faces that hide what is behind, ink edges), `wire` (pale outline plus all six inner edges, the three hidden and the three near ones; hides nothing, and a solid part listed after it hides the inner ends of the near edges), `ghost` (dotted outline and the three near edges, dotted too; hides nothing).
+- `look`: `solid` (default; white faces that hide what is behind, ink edges), `wire` (pale outline plus all six inner edges, the three hidden and the three near ones; hides nothing, and a solid part listed after it hides the inner ends of the near edges), `ghost` (dotted outline and the three near edges, dotted too; hides nothing), `glass` (ink outline and the three near edges, the three hidden edges dotted; hides nothing: a see-through box with something inside it).
 - `edges`: only in a reference scene, and only on a ghost box: `false` leaves the three near edges out, for the one approved drawing that draws them itself as links to a core inside. In your own scenes a ghost box is always whole (`edges is only allowed in a reference scene`).
 
 Anchors: `centre`, `top`, `bottom` (centre of the top and bottom faces), `left` (centre of the `+y` face), `right` (centre of the `+x` face), and the six outline corners `o1` (top), `o2` (upper right), `o3` (lower right), `o4` (bottom), `o5` (lower left), `o6` (upper left).
 
-Items: `<name>-body` (role `face` for solid, `pale` for wire, `dotted` for ghost) and, for solid and ghost, `<name>-edge-1`…`3` (the inner edges from the near corner to `o6`, `o2`, `o4`: ink for solid, dotted for ghost). A link that starts at a box's `centre` runs along one of them; join boxes corner to corner instead. A wire box has `<name>-edge-1`…`6`, all pale: `1`…`3` from the far corner to `o1`, `o3`, `o5`, and `4`…`6` from the near corner to `o2`, `o4`, `o6`. In a cube both corners fall on the centre, so the six edges are spokes from it. In a wire box with two equal sides and a longer third (for example `[0.84, 0.3, 0.3]`) one near edge falls on a hidden edge. That is the projection, not a mistake: a wire box allows every pair of its own items, so it is not an overlap error (the box's items against other parts' items are still checked).
+Items: `<name>-body` (role `face` for solid, `pale` for wire, `dotted` for ghost, `ink` for glass; a glass box adds `<name>-edge-1`…`3`, ink, from the near corner, and `4`…`6`, dotted, from the far corner, and allows its own pairs like a wire box) and, for solid and ghost, `<name>-edge-1`…`3` (the inner edges from the near corner to `o6`, `o2`, `o4`: ink for solid, dotted for ghost). A link that starts at a box's `centre` runs along one of them; join boxes corner to corner instead. A wire box has `<name>-edge-1`…`6`, all pale: `1`…`3` from the far corner to `o1`, `o3`, `o5`, and `4`…`6` from the near corner to `o2`, `o4`, `o6`. In a cube both corners fall on the centre, so the six edges are spokes from it. In a wire box with two equal sides and a longer third (for example `[0.84, 0.3, 0.3]`) one near edge falls on a hidden edge. That is the projection, not a mistake: a wire box allows every pair of its own items, so it is not an overlap error (the box's items against other parts' items are still checked).
 
 ```json
 { "kind": "box", "name": "core", "at": [0, 0, -0.32], "size": [0.3, 0.3, 0.12] }
@@ -157,7 +157,7 @@ A straight line or polyline through points. Options:
 - `role`: `ink` (default), `pale` or `dotted`.
 - `closed`: `true` joins the last point to the first; default `false`.
 
-Item: `<name>`.
+Anchors: `p1`…`pN`, its points in order. Item: `<name>`.
 
 ```json
 { "kind": "line", "name": "edge", "pts": ["core.o1", [0.3, -0.3, 0.45]], "role": "pale" }
@@ -340,7 +340,7 @@ Give only the turning points: the curve passes smoothly through them, and the it
 
 ### `line`
 
-Straight segments through points. Options: `pts` (required, 2 to 200; two that coincide are an error), `closed` (default `false`), `role` (`ink` default, `pale`, `dotted`). Item: `<name>`.
+Straight segments through points. Options: `pts` (required, 2 to 200; two that coincide are an error), `closed` (default `false`), `role` (`ink` default, `pale`, `dotted`). Anchors: `p1`…`pN`. Item: `<name>`.
 
 ```json
 { "kind": "line", "name": "limit", "pts": [[60, 120], [400, 120]], "role": "pale" }

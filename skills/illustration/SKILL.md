@@ -1,7 +1,7 @@
 ---
 name: illustration
 description: >-
-  Line illustrations in one fixed drawing language: isometric blocks, perspective globes, flat rings and lobes, each carrying one idea specific to its title. Writes scenes (named parts) that a fixed renderer turns into Figma-ready SVGs, validates them and previews them; when the request carries a Figma link, it also places the drawings in that file, on a page named Result. Use it whenever someone asks for illustrations, drawings or visuals for a title, concept, feature, card or principle ("illustrations for Moderation", "make 5 for Provenance", "Moderation için 5 tane oluştur", "Provenance için 10 tane yap", "Accountability, 3 tane", "N tane çiz"), asks to change drawings in an existing set under illustrations/ ("2'de küpü küçült", "5'i at yerine yenisini üret"), asks to add a drawing to the references ("3'ü referanslara ekle"), asks for the researchy look of a set (construction lines, corner dots and small numbers: "researchy", "sketchy", "numbery", "high complexity"), or offers a picture or link as inspiration for this style. Not for UI design, icons, diagrams, charts or illustration in other styles.
+  Line illustrations in one fixed drawing language, the researchy look: isometric blocks, perspective globes, flat rings and lobes, each carrying one idea specific to its title, drawn together with their construction lines, corner dots and small measuring numbers. Writes scenes (named parts) that a fixed renderer turns into Figma-ready SVGs, validates them and previews them; when the request carries a Figma link, it also places the drawings in that file, on a page named Result. Use it whenever someone asks for illustrations, drawings or visuals for a title, concept, feature, card or principle ("illustrations for Moderation", "make 5 for Provenance", "Moderation için 5 tane oluştur", "Provenance için 10 tane yap", "Accountability, 3 tane", "N tane çiz"), asks to change drawings in an existing set under illustrations/ ("2'de küpü küçült", "5'i at yerine yenisini üret"), asks to add a drawing to the references ("3'ü referanslara ekle"), asks for a plain version without the construction lines ("sade", "plain", "low complexity"), or offers a picture or link as inspiration for this style. Not for UI design, icons, diagrams, charts or illustration in other styles.
 ---
 
 # Illustration
@@ -28,12 +28,12 @@ The style source is the illustration language of ElevenLabs' safety page and the
 - `references/meaning.md`: how to plan what a drawing says. The relation dictionary. A worked example.
 - `references/composing.md`: ways of putting the same parts together (nest, fan, turn, overlap, stack, cross, one among many, swapped line roles). Moves, not drawings.
 - `references/parts.md`: every part, its options, defaults, anchors and item names, per space.
-- `references/sketch.md`: the sketch layer, for the researchy look: construction lines through the figure, dots on its corners, numbers that measure it. Read it when a set is asked for in that look.
+- `references/sketch.md`: the sketch layer that makes the researchy look: construction lines through the figure, dots on its corners, numbers that measure it. Every drawing has one; read it before writing the first.
 - `references/style.md`: the style in numbers, every validator rule with its reason and the usual fix, things to avoid.
 - `references/verdicts.md`: what the studio said when it looked at earlier sets, and the rules taken from it. Read before planning and before looking.
-- `examples/references.json`: the studio's five approved drawings as scenes. Read them; never copy them.
+- `examples/references.json`: the studio's approved drawings as scenes, each with its `sketch`: the house style. Twelve come from the studio's "researchy" sheet; three are its first drawings, given the same look. Read them; never copy them.
 - `examples/approved.json`: drawings the studio approved later. Same shape; starts empty, and an empty list is fine.
-- `examples/demos.json`: part demos (rings on an axis, lobes, nested cubes). They show a part, they claim no meaning; a set may list them in `read`.
+- `examples/demos.json`: part demos (rings on an axis, lobes, nested cubes), sketched too. They show a part, they claim no meaning; a set may list them in `read`.
 
 The command needs Node 18 or later and nothing else (no packages to install). In the commands below, `<skill>` is the folder that holds this file; when its path has spaces, quote it: `node "<skill>/scripts/render.mjs" …`.
 
@@ -82,7 +82,7 @@ node <skill>/scripts/render.mjs <skill>/examples/references.json --examples --sh
 node <skill>/scripts/render.mjs <skill>/examples/demos.json --examples --shots --out <temp folder>/demos
 ```
 
-with `<temp folder>` for example `$env:TEMP\illustration-refs` in PowerShell, `%TEMP%\illustration-refs` in cmd, `/tmp/illustration-refs` on macOS and Linux (and `approved.json` the same way when it holds scenes). Look at two or three of the previews (`png/<id>.png` in that folder) for density and proportion: how many parts, how large the figure is in the frame, how much space is left empty. Match them.
+with `<temp folder>` for example `$env:TEMP\illustration-refs` in PowerShell, `%TEMP%\illustration-refs` in cmd, `/tmp/illustration-refs` on macOS and Linux (and `approved.json` the same way when it holds scenes). Look at two or three of the previews (`png/<id>.png` in that folder) for density and proportion: how many parts, how large the figure is in the frame, how much space is left empty, and how many construction lines, dots and numbers sit around it. Match them.
 
 List the ids you read in the set's `read` field, so whoever opens the set later knows what it was compared with. Ids from `examples/demos.json` may be listed too.
 
@@ -167,7 +167,7 @@ Read `references/composing.md` now. The references and demos show the pen; they 
 
 Decide the stage per drawing, after the sentence, and let the sentence choose it:
 
-- **The guide cube** (`container`) has five looks, set with `lines`: `ticks` (dotted edges with ink corner ticks, the studio's first drawing), `dotted` (every edge dotted, corner to corner), `solid` (every edge an unbroken pale line), `frame` (a solid outline around dotted inner edges) and `corners` (only the ink corner ticks). A dotted cube reads as a space that is not physically there; a solid one as a real enclosure; corners as a measure. Pick the one the sentence wants, and leave the cube out when the figure stands on its own.
+- **The guide cube** (`container`) has six looks, set with `lines`: `ticks` (dotted edges with ink corner ticks, the studio's first drawing), `dotted` (every edge dotted, corner to corner), `solid` (every edge an unbroken pale line), `frame` (a solid outline around dotted inner edges), `box` (a glass box: solid outline and front edges, the three back edges dotted) and `corners` (only the ink corner ticks). The researchy references pair `box` and `ticks`: the same figure in a glass box or between corner ticks. A dotted cube reads as a space that is not physically there; a solid one as a real enclosure; corners as a measure. Pick the one the sentence wants, and leave the cube out when the figure stands on its own.
 - **The globe** can be turned with the scene's `pose`: `{ "roll": …, "tilt": … }` in degrees. A high tilt shows the pole (a view from above: oversight, a centre); a tilt near zero shows the equator edge-on (a horizon, a level); a roll leans the axis. Choose the side that puts the thing the sentence is about toward the viewer. `turn` on the globe still rotates the meridians.
 - **Line kinds inside the figure**: where a part takes a `role` or a `look`, the same form can be ink, pale, dotted, wire or ghost. Use that to say which thing exists, which is many, and which is only implied, rather than repeating the look of the reference you read.
 
@@ -175,7 +175,7 @@ The validator rejects a set in which three or more box scenes with a container a
 
 #### The researchy look
 
-When the designer asks for the researchy look ("researchy", "sketchy", "numbery", "construction lines", "high complexity"), every scene of the set also gets a `sketch`: construction lines that run through real points of the figure to the edges of the frame, dots on the corners they pass, and a few numbers that measure the figure. Read `references/sketch.md` now. Write the figure first and get it through the validator as a plain drawing (`--plain --check`); add the sketch to a drawing that already says its sentence. A sketch never carries the meaning and never rescues a drawing that has none: with the lines and numbers covered, the look in step 6 must still pass.
+This is the house style: every scene of every set gets a `sketch`, unasked. Construction lines run through real points of the figure to the edges of the frame, dots sit on the corners they pass, and a few numbers measure the figure (`*1`, `*2.5`, `30°`, `1 2 3`). Read `references/sketch.md` now, before the first sketch, and match the references you looked at in step 3: they all carry one. Leave the sketch out only when the designer asks for plain drawings ("sade", "plain", "low complexity", "çizgisiz"); for both versions of one set, render it once as it is and once with `--plain` into its own folder. Write the figure first and get it through the validator as a plain drawing (`--plain --check`); add the sketch to a drawing that already says its sentence. A sketch never carries the meaning and never rescues a drawing that has none: with the lines and numbers covered, the look in step 6 must still pass.
 
 ### 5. Render and validate
 
@@ -215,7 +215,7 @@ Passing the validator proves the drawing is safe, not that it says anything. Loo
 - Can the sentence be read off the drawing? Is the part that makes the relation visible at first glance?
 - Does a line cross a surface it should be behind? In the `iso` space the renderer draws parts in list order: a far part written after a near one paints its white faces over it. When something looks wrong, check the order first (back to front).
 - Does the figure sit comfortably in the frame, with the same density as the references?
-- In a set with sketches: is the figure still the first thing seen, and is every number true (work it out from the sizes, do not trust the eye)? A line you cannot give a reason for goes.
+- With the sketch: is the figure still the first thing seen, and is every number true (work it out from the sizes, do not trust the eye)? A line you cannot give a reason for goes.
 
 Then look at the set together: same pen, same viewpoint, and no two drawings reading as the same idea. Fix the drawing that fails, and render again.
 
@@ -257,7 +257,7 @@ A remark on a drawing is worth more than the drawing. Every time, without being 
 
 When the designer says "3'ü referanslara ekle":
 
-1. Copy the scene from the set into the `scenes` list of `examples/approved.json` (inside the skill folder; never into `examples/references.json`, whose five scenes are pinned by tests).
+1. Copy the scene from the set into the `scenes` list of `examples/approved.json` (inside the skill folder; never into `examples/references.json`, which holds the studio's own sheet). Keep its `sketch`; a drawing without one is not in the house style, so give it one first.
 2. Add `"reference": true` and a `"title"` with the set's title. Remove `variantOf` if it has one (its base is not in the approved file). Keep its sentence, relation, family, space and parts. Do not add a `view`.
 3. Keep its `id`. If another reference already uses that id, tell the designer instead of renaming it: the same id is what tells the validator that the set's scene and the approved one are the same drawing.
 4. Check the file: `node <skill>/scripts/render.mjs <skill>/examples/approved.json --examples --check`.

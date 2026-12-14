@@ -2,48 +2,341 @@
   "title": "References",
   "scenes": [
     {
-      "id": "ref-shared-source",
-      "name": "Shared source",
+      "id": "ref-crossing-controls",
+      "name": "Crossing controls",
       "title": "Accountability",
       "claim": {
-        "en": "Three separate versions link back to the same source point.",
-        "tr": "Üç ayrı sürüm aynı kaynak noktasına geri bağlanıyor."
+        "en": "Two independent controls cross at one marked point.",
+        "tr": "İki bağımsız kontrol işaretli tek noktada kesişiyor."
       },
-      "relation": "trace-back",
-      "family": "box",
-      "space": "iso",
+      "relation": "cross",
+      "family": "sphere",
+      "space": "globe",
       "reference": true,
-      "allow": [["core-edge-3", "container-front-edge-1"]],
+      "view": {
+        "origin": [
+          230.8,
+          285.7
+        ],
+        "focal": 1029,
+        "roll": 18,
+        "tilt": 15
+      },
       "parts": [
-        { "kind": "container", "name": "container" },
-        { "kind": "box", "name": "core", "at": [0, 0, -0.322], "size": 0.288 },
-        { "kind": "marker", "name": "source", "at": "core.top", "type": "grid" },
-        { "kind": "link", "name": "link-1", "from": [-0.144, 0.053, 0.4], "to": "core.top" },
-        { "kind": "link", "name": "link-2", "from": [0.288, -0.202, 0.3], "to": "core.top" },
-        { "kind": "link", "name": "link-3", "from": [-0.093, 0.072, 0.05], "to": "core.top" },
-        { "kind": "plane", "name": "surface-1", "at": [-0.169, -0.005, 0.4], "size": [0.262, 0.245] },
-        { "kind": "plane", "name": "surface-2", "at": [0.263, -0.26, 0.3], "size": [0.262, 0.245] },
-        { "kind": "plane", "name": "surface-3", "at": [-0.118, 0.014, 0.05], "size": [0.262, 0.245] }
-      ]
+        {
+          "kind": "globe",
+          "name": "s",
+          "at": [
+            230.8,
+            285.7
+          ],
+          "r": 157.9,
+          "lines": "fine",
+          "turn": 17.5
+        },
+        {
+          "kind": "orbit",
+          "name": "orbit-1",
+          "on": "s",
+          "r": 1.1433,
+          "through": [
+            10,
+            40
+          ],
+          "turn": 0
+        },
+        {
+          "kind": "orbit",
+          "name": "orbit-2",
+          "on": "s",
+          "r": 1.1433,
+          "through": [
+            10,
+            40
+          ],
+          "turn": 45.82
+        },
+        {
+          "kind": "link",
+          "name": "drop",
+          "from": "s@10,40",
+          "to": "s@10,40,1.1433"
+        },
+        {
+          "kind": "marker",
+          "name": "source",
+          "at": "s@10,40,1.1433",
+          "type": "source"
+        },
+        {
+          "kind": "note",
+          "name": "note",
+          "at": "s@10,40,1.1433",
+          "lines": [
+            [
+              "Accuracy:",
+              "99.9%"
+            ],
+            [
+              "Response:",
+              "< 5 mins"
+            ],
+            [
+              "Incidents:",
+              "0"
+            ]
+          ]
+        }
+      ],
+      "sketch": {
+        "lines": [
+          [
+            "s.left",
+            "v"
+          ],
+          [
+            "s.top",
+            "v"
+          ],
+          [
+            "s.right",
+            "v"
+          ],
+          [
+            "s.top",
+            "h"
+          ],
+          [
+            "s.left",
+            "h"
+          ],
+          [
+            "s.bottom",
+            "h"
+          ],
+          [
+            "s.q1",
+            "s.q3"
+          ],
+          [
+            "s.q4",
+            "s.q2"
+          ]
+        ],
+        "dots": [
+          "s.top",
+          "s.right",
+          "s.bottom",
+          "s.left",
+          "s.ne",
+          "s.nw",
+          "s.sw",
+          "s.se",
+          "s.q1",
+          "s.q2",
+          "s.q3",
+          "s.q4"
+        ],
+        "labels": [
+          {
+            "at": [
+              407,
+              454
+            ],
+            "text": "45°",
+            "side": "e"
+          },
+          {
+            "at": [
+              232,
+              117
+            ],
+            "text": "*1",
+            "side": "e"
+          },
+          {
+            "at": [
+              74,
+              117
+            ],
+            "text": "*1.41",
+            "side": "e"
+          }
+        ]
+      }
     },
     {
-      "id": "ref-gates-in-a-row",
-      "name": "Gates in a row",
-      "title": "Accountability",
+      "id": "ref-gate-box",
+      "name": "Through the opening",
+      "title": "Moderation",
       "claim": {
-        "en": "The audio piece passes through two control surfaces in a row; the opening marks the checkpoint.",
-        "tr": "Ses parçası art arda duran iki kontrol yüzeyinden geçiyor; açıklık denetim noktasını gösteriyor."
+        "en": "Every piece passes through the same opening; the box gives the scale.",
+        "tr": "Her parça aynı açıklıktan geçiyor; kutu ölçeği veriyor."
       },
-      "relation": "sequence",
+      "relation": "pass-through",
       "family": "box",
       "space": "iso",
       "reference": true,
+      "allow": [
+        [
+          "after-edge-2",
+          "container-front-edge-3"
+        ],
+        [
+          "inside-edge-1",
+          "container-front-edge-2"
+        ],
+        [
+          "inside-edge-2",
+          "container-front-edge-3"
+        ],
+        [
+          "inside-edge-3",
+          "container-front-edge-1"
+        ]
+      ],
       "parts": [
-        { "kind": "container", "name": "container" },
-        { "kind": "gate", "name": "gate-1", "at": [-0.189, 0, -0.009], "size": [0.672, 0.626], "opening": [0.336, 0.305], "drop": 0.015 },
-        { "kind": "gate", "name": "gate-2", "at": [0.155, 0, -0.009], "size": [0.672, 0.626], "opening": [0.336, 0.305], "drop": 0.015 },
-        { "kind": "box", "name": "piece", "at": [0.384104, 0, -0.024], "size": 0.191 }
-      ]
+        {
+          "kind": "container",
+          "name": "container",
+          "lines": "box"
+        },
+        {
+          "kind": "box",
+          "name": "after",
+          "at": [
+            -0.0002,
+            -0.4,
+            0
+          ],
+          "size": 0.145
+        },
+        {
+          "kind": "gate",
+          "name": "gate",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.6598,
+            0.6603
+          ],
+          "opening": [
+            0.3803,
+            0.38
+          ],
+          "axis": "y"
+        },
+        {
+          "kind": "box",
+          "name": "inside",
+          "at": [
+            0.0,
+            0.0,
+            0
+          ],
+          "size": 0.145
+        },
+        {
+          "kind": "box",
+          "name": "before",
+          "at": [
+            0.0002,
+            0.4,
+            0
+          ],
+          "size": 0.145
+        }
+      ],
+      "sketch": {
+        "lines": [
+          [
+            "before.near",
+            "after.near"
+          ],
+          [
+            "gate.c1",
+            "gate.c2"
+          ],
+          [
+            "gate.c4",
+            "gate.c3"
+          ],
+          [
+            "before.right",
+            "v"
+          ],
+          [
+            "inside.top",
+            "v"
+          ],
+          [
+            "gate.c2",
+            "v"
+          ],
+          [
+            "inside.near",
+            "h"
+          ]
+        ],
+        "dots": [
+          "gate.c1",
+          "gate.c2",
+          "gate.c3",
+          "gate.h1",
+          "gate.h2",
+          "gate.h3",
+          "gate.h4",
+          "after.o1",
+          "after.o2",
+          "after.o3",
+          "after.o4",
+          "after.o6",
+          "after.near",
+          "inside.o1",
+          "inside.o2",
+          "inside.o3",
+          "inside.o4",
+          "inside.o5",
+          "inside.o6",
+          "inside.near",
+          "before.o1",
+          "before.o2",
+          "before.o3",
+          "before.o4",
+          "before.o5",
+          "before.o6",
+          "before.near"
+        ],
+        "labels": [
+          {
+            "at": [
+              142,
+              300
+            ],
+            "text": "*1",
+            "side": "w"
+          },
+          {
+            "at": [
+              283,
+              322
+            ],
+            "text": "*4.5",
+            "side": "e"
+          },
+          {
+            "at": [
+              340,
+              247
+            ],
+            "text": "30°",
+            "side": "e"
+          }
+        ]
+      }
     },
     {
       "id": "ref-twin-volumes",
@@ -58,20 +351,1933 @@
       "space": "iso",
       "reference": true,
       "parts": [
-        { "kind": "box", "name": "source-guide", "at": [-0.4798, 0, 0], "size": 0.4798, "look": "ghost", "edges": false },
-        { "kind": "box", "name": "source-core", "at": [-0.4798, 0, 0], "size": 0.2399 },
-        { "kind": "link", "name": "source-spoke-1", "from": "source-guide.o1", "to": "source-core.o1" },
-        { "kind": "link", "name": "source-spoke-2", "from": "source-guide.o2", "to": "source-core.o2" },
-        { "kind": "link", "name": "source-spoke-3", "from": "source-guide.o3", "to": "source-core.o3" },
-        { "kind": "link", "name": "source-spoke-4", "from": "source-guide.o4", "to": "source-core.o4" },
-        { "kind": "link", "name": "source-spoke-5", "from": "source-guide.o5", "to": "source-core.o5" },
-        { "kind": "link", "name": "source-spoke-6", "from": "source-guide.o6", "to": "source-core.o6" },
-        { "kind": "link", "name": "source-core-back", "from": "source-core.centre", "to": "source-core.o3" },
-        { "kind": "box", "name": "target-guide", "at": [0.4798, 0, 0], "size": 0.4798, "look": "wire" },
-        { "kind": "link", "name": "match-1", "from": "source-guide.o2", "to": "target-guide.o1" },
-        { "kind": "link", "name": "match-2", "from": "source-guide.o4", "to": "target-guide.o5" },
-        { "kind": "box", "name": "target-core", "at": [0.4798, 0, 0], "size": 0.2399 }
-      ]
+        {
+          "kind": "box",
+          "name": "source-guide",
+          "at": [
+            -0.4798,
+            0,
+            0
+          ],
+          "size": 0.4798,
+          "look": "ghost",
+          "edges": false
+        },
+        {
+          "kind": "box",
+          "name": "source-core",
+          "at": [
+            -0.4798,
+            0,
+            0
+          ],
+          "size": 0.2399
+        },
+        {
+          "kind": "link",
+          "name": "source-spoke-1",
+          "from": "source-guide.o1",
+          "to": "source-core.o1"
+        },
+        {
+          "kind": "link",
+          "name": "source-spoke-2",
+          "from": "source-guide.o2",
+          "to": "source-core.o2"
+        },
+        {
+          "kind": "link",
+          "name": "source-spoke-3",
+          "from": "source-guide.o3",
+          "to": "source-core.o3"
+        },
+        {
+          "kind": "link",
+          "name": "source-spoke-4",
+          "from": "source-guide.o4",
+          "to": "source-core.o4"
+        },
+        {
+          "kind": "link",
+          "name": "source-spoke-5",
+          "from": "source-guide.o5",
+          "to": "source-core.o5"
+        },
+        {
+          "kind": "link",
+          "name": "source-spoke-6",
+          "from": "source-guide.o6",
+          "to": "source-core.o6"
+        },
+        {
+          "kind": "link",
+          "name": "source-core-back",
+          "from": "source-core.centre",
+          "to": "source-core.o3"
+        },
+        {
+          "kind": "box",
+          "name": "target-guide",
+          "at": [
+            0.4798,
+            0,
+            0
+          ],
+          "size": 0.4798,
+          "look": "wire"
+        },
+        {
+          "kind": "link",
+          "name": "match-1",
+          "from": "source-guide.o2",
+          "to": "target-guide.o1"
+        },
+        {
+          "kind": "link",
+          "name": "match-2",
+          "from": "source-guide.o4",
+          "to": "target-guide.o5"
+        },
+        {
+          "kind": "box",
+          "name": "target-core",
+          "at": [
+            0.4798,
+            0,
+            0
+          ],
+          "size": 0.2399
+        }
+      ],
+      "sketch": {
+        "lines": [
+          [
+            "source-guide.o1",
+            "target-guide.o1"
+          ],
+          [
+            "source-core.near",
+            "target-core.near"
+          ],
+          [
+            "source-guide.o4",
+            "target-guide.o4"
+          ],
+          [
+            "source-guide.o4",
+            "target-guide.o1"
+          ],
+          [
+            "source-guide.o5",
+            "v"
+          ],
+          [
+            "source-core.top",
+            "v"
+          ],
+          [
+            "target-guide.o5",
+            "v"
+          ],
+          [
+            "target-core.top",
+            "v"
+          ],
+          [
+            "target-guide.o2",
+            "v"
+          ],
+          [
+            "target-guide.o1",
+            "h"
+          ],
+          [
+            "target-core.near",
+            "h"
+          ]
+        ],
+        "dots": [
+          "source-core.o1",
+          "source-core.o2",
+          "source-core.o3",
+          "source-core.o4",
+          "source-core.o5",
+          "source-core.o6",
+          "source-core.near",
+          "target-core.o1",
+          "target-core.o2",
+          "target-core.o3",
+          "target-core.o4",
+          "target-core.o5",
+          "target-core.o6",
+          "target-core.near",
+          "target-guide.o6"
+        ],
+        "labels": [
+          {
+            "at": [
+              192,
+              208
+            ],
+            "text": "*1",
+            "side": "e"
+          },
+          {
+            "at": [
+              231,
+              167
+            ],
+            "text": "*2",
+            "side": "e"
+          },
+          {
+            "at": [
+              344,
+              294
+            ],
+            "text": "*1",
+            "side": "e"
+          },
+          {
+            "at": [
+              383,
+              252
+            ],
+            "text": "*2",
+            "side": "e"
+          },
+          {
+            "at": [
+              341,
+              230
+            ],
+            "text": "30°",
+            "side": "e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-gate-corners",
+      "name": "Through the opening, corners",
+      "title": "Moderation",
+      "claim": {
+        "en": "Every piece passes through the same opening; the box gives the scale.",
+        "tr": "Her parça aynı açıklıktan geçiyor; kutu ölçeği veriyor."
+      },
+      "relation": "pass-through",
+      "family": "box",
+      "space": "iso",
+      "reference": true,
+      "allow": [
+        [
+          "after-edge-2",
+          "container-front-edge-3"
+        ],
+        [
+          "inside-edge-1",
+          "container-front-edge-2"
+        ],
+        [
+          "inside-edge-2",
+          "container-front-edge-3"
+        ],
+        [
+          "inside-edge-3",
+          "container-front-edge-1"
+        ]
+      ],
+      "parts": [
+        {
+          "kind": "container",
+          "name": "container",
+          "lines": "ticks"
+        },
+        {
+          "kind": "box",
+          "name": "after",
+          "at": [
+            -0.0002,
+            -0.4,
+            0
+          ],
+          "size": 0.145
+        },
+        {
+          "kind": "gate",
+          "name": "gate",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.6598,
+            0.6603
+          ],
+          "opening": [
+            0.3803,
+            0.38
+          ],
+          "axis": "y"
+        },
+        {
+          "kind": "box",
+          "name": "inside",
+          "at": [
+            0.0,
+            0.0,
+            0
+          ],
+          "size": 0.145
+        },
+        {
+          "kind": "box",
+          "name": "before",
+          "at": [
+            0.0002,
+            0.4,
+            0
+          ],
+          "size": 0.145
+        }
+      ],
+      "sketch": {
+        "lines": [
+          [
+            "before.near",
+            "after.near"
+          ],
+          [
+            "gate.c1",
+            "gate.c2"
+          ],
+          [
+            "gate.c4",
+            "gate.c3"
+          ],
+          [
+            "before.right",
+            "v"
+          ],
+          [
+            "inside.top",
+            "v"
+          ],
+          [
+            "gate.c2",
+            "v"
+          ],
+          [
+            "inside.near",
+            "h"
+          ]
+        ],
+        "dots": [
+          "gate.c1",
+          "gate.c2",
+          "gate.c3",
+          "gate.h1",
+          "gate.h2",
+          "gate.h3",
+          "gate.h4",
+          "after.o1",
+          "after.o2",
+          "after.o3",
+          "after.o4",
+          "after.o6",
+          "after.near",
+          "inside.o1",
+          "inside.o2",
+          "inside.o3",
+          "inside.o4",
+          "inside.o5",
+          "inside.o6",
+          "inside.near",
+          "before.o1",
+          "before.o2",
+          "before.o3",
+          "before.o4",
+          "before.o5",
+          "before.o6",
+          "before.near"
+        ],
+        "labels": [
+          {
+            "at": [
+              142,
+              300
+            ],
+            "text": "*1",
+            "side": "w"
+          },
+          {
+            "at": [
+              283,
+              322
+            ],
+            "text": "*4.5",
+            "side": "e"
+          },
+          {
+            "at": [
+              340,
+              247
+            ],
+            "text": "30°",
+            "side": "e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-twin-boxes",
+      "name": "Two boxes, matched",
+      "title": "Accountability",
+      "claim": {
+        "en": "A box and its copy are matched corner to corner; what each holds can be compared.",
+        "tr": "Bir kutu ve kopyası köşe köşe eşleniyor; içlerinde ne olduğu karşılaştırılabiliyor."
+      },
+      "relation": "match",
+      "family": "box",
+      "space": "iso",
+      "reference": true,
+      "parts": [
+        {
+          "kind": "box",
+          "name": "original",
+          "at": [
+            -0.1599,
+            0.3035,
+            0.0
+          ],
+          "size": [
+            0.4514,
+            0.4514,
+            0.4313
+          ],
+          "look": "glass"
+        },
+        {
+          "kind": "box",
+          "name": "content",
+          "at": [
+            -0.2177,
+            0.2383,
+            -0.1279
+          ],
+          "size": [
+            0.3368,
+            0.3211,
+            0.1756
+          ]
+        },
+        {
+          "kind": "box",
+          "name": "copy",
+          "at": [
+            0.1461,
+            -0.323,
+            0.0
+          ],
+          "size": [
+            0.4514,
+            0.4514,
+            0.4313
+          ],
+          "look": "glass"
+        },
+        {
+          "kind": "box",
+          "name": "part-1",
+          "at": [
+            0.0079,
+            -0.3884,
+            -0.1279
+          ],
+          "size": [
+            0.1857,
+            0.3211,
+            0.1756
+          ]
+        },
+        {
+          "kind": "box",
+          "name": "part-2",
+          "at": [
+            0.2009,
+            -0.3888,
+            -0.1279
+          ],
+          "size": [
+            0.1102,
+            0.3211,
+            0.1756
+          ]
+        },
+        {
+          "kind": "link",
+          "name": "match-1",
+          "from": "original.o1",
+          "to": "copy.o1"
+        },
+        {
+          "kind": "link",
+          "name": "match-2",
+          "from": "original.near",
+          "to": "copy.near"
+        },
+        {
+          "kind": "link",
+          "name": "match-3",
+          "from": "original.o4",
+          "to": "copy.o4"
+        }
+      ],
+      "sketch": {
+        "lines": [
+          [
+            "original.o1",
+            "copy.o1"
+          ],
+          [
+            "original.near",
+            "copy.near"
+          ],
+          [
+            "original.o4",
+            "copy.o4"
+          ],
+          [
+            "original.o5",
+            "v"
+          ],
+          [
+            "content.o1",
+            "v"
+          ],
+          [
+            "part-1.o1",
+            "v"
+          ],
+          [
+            "copy.o2",
+            "v"
+          ],
+          [
+            "original.near",
+            "h"
+          ]
+        ],
+        "dots": [
+          "original.o1",
+          "original.o2",
+          "original.o3",
+          "original.o4",
+          "original.o5",
+          "original.o6",
+          "copy.o1",
+          "copy.o2",
+          "copy.o3",
+          "copy.o4",
+          "copy.o5",
+          "copy.o6"
+        ],
+        "labels": [
+          {
+            "at": [
+              23,
+              289
+            ],
+            "text": "11°",
+            "side": "e"
+          },
+          {
+            "at": [
+              84,
+              262
+            ],
+            "text": "*1",
+            "side": "w"
+          },
+          {
+            "at": [
+              377,
+              250
+            ],
+            "text": "*1",
+            "side": "e"
+          },
+          {
+            "at": [
+              230,
+              167
+            ],
+            "text": "*1.9",
+            "side": "c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-one-disc-out",
+      "name": "One disc out",
+      "title": "Moderation",
+      "claim": {
+        "en": "One disc of the stack is taken out and looked at on its own; its place stays marked.",
+        "tr": "Yığındaki bir disk dışarı alınıp tek başına inceleniyor; yeri işaretli kalıyor."
+      },
+      "relation": "take-out",
+      "family": "flat",
+      "space": "flat",
+      "reference": true,
+      "parts": [
+        {
+          "kind": "axis",
+          "name": "axis",
+          "from": [
+            170,
+            66
+          ],
+          "to": [
+            170,
+            461
+          ]
+        },
+        {
+          "kind": "ring",
+          "name": "disc-1",
+          "at": [
+            170,
+            115.5
+          ],
+          "r": [
+            100,
+            30
+          ],
+          "role": "pale"
+        },
+        {
+          "kind": "ring",
+          "name": "disc-2",
+          "at": [
+            170,
+            189.5
+          ],
+          "r": [
+            100,
+            30
+          ],
+          "role": "pale"
+        },
+        {
+          "kind": "ring",
+          "name": "slot",
+          "at": [
+            170,
+            263.5
+          ],
+          "r": [
+            100,
+            30
+          ],
+          "role": "dotted"
+        },
+        {
+          "kind": "ring",
+          "name": "disc-4",
+          "at": [
+            170,
+            337.5
+          ],
+          "r": [
+            100,
+            30
+          ],
+          "role": "pale"
+        },
+        {
+          "kind": "ring",
+          "name": "disc-5",
+          "at": [
+            170,
+            411.5
+          ],
+          "r": [
+            100,
+            30
+          ],
+          "role": "pale"
+        },
+        {
+          "kind": "ring",
+          "name": "disc-3",
+          "at": [
+            290,
+            263.5
+          ],
+          "r": [
+            100,
+            30
+          ],
+          "role": "face"
+        },
+        {
+          "kind": "marker",
+          "name": "source",
+          "at": "disc-3.centre",
+          "type": "source"
+        },
+        {
+          "kind": "link",
+          "name": "out",
+          "from": "slot.centre",
+          "to": "source.at"
+        }
+      ],
+      "sketch": {
+        "lines": [
+          [
+            "disc-1.left",
+            "h"
+          ],
+          [
+            "disc-2.left",
+            "h"
+          ],
+          [
+            "source.at",
+            "h"
+          ],
+          [
+            "disc-4.left",
+            "h"
+          ],
+          [
+            "disc-5.left",
+            "h"
+          ],
+          [
+            "disc-5.left",
+            "v"
+          ],
+          [
+            "disc-5.top",
+            "v"
+          ],
+          [
+            "source.at",
+            "v"
+          ],
+          [
+            "disc-3.right",
+            "v"
+          ]
+        ],
+        "dots": [
+          "disc-3.left",
+          "disc-3.right",
+          "disc-3.top",
+          "disc-3.bottom",
+          "disc-1.centre",
+          "disc-2.centre",
+          "slot.centre",
+          "disc-4.centre",
+          "disc-5.centre",
+          "disc-1.left",
+          "disc-1.right",
+          "disc-2.left",
+          "disc-2.right",
+          "disc-4.left",
+          "disc-4.right",
+          "disc-5.left",
+          "disc-5.right"
+        ],
+        "labels": [
+          {
+            "at": [
+              271,
+              107.5
+            ],
+            "text": "1",
+            "side": "e"
+          },
+          {
+            "at": [
+              271,
+              181.5
+            ],
+            "text": "2",
+            "side": "e"
+          },
+          {
+            "at": [
+              391,
+              255.5
+            ],
+            "text": "3",
+            "side": "e"
+          },
+          {
+            "at": [
+              271,
+              329.5
+            ],
+            "text": "4",
+            "side": "e"
+          },
+          {
+            "at": [
+              271,
+              403.5
+            ],
+            "text": "5",
+            "side": "e"
+          },
+          {
+            "at": [
+              207,
+              254
+            ],
+            "text": "*1.2",
+            "side": "e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-layer-apart-box",
+      "name": "A layer apart",
+      "title": "Provenance",
+      "claim": {
+        "en": "One layer of the stack is set aside; the slot it left stays marked.",
+        "tr": "Yığının bir katmanı kenara alınıyor; bıraktığı yer işaretli kalıyor."
+      },
+      "relation": "set-aside",
+      "family": "box",
+      "space": "iso",
+      "reference": true,
+      "parts": [
+        {
+          "kind": "container",
+          "name": "container",
+          "lines": "box"
+        },
+        {
+          "kind": "plane",
+          "name": "slot",
+          "at": [
+            0.2302,
+            0.4601,
+            0
+          ],
+          "size": [
+            0.3,
+            0.3
+          ],
+          "look": "ghost"
+        },
+        {
+          "kind": "plane",
+          "name": "layer-4",
+          "at": [
+            0.71,
+            0.4601,
+            0
+          ],
+          "size": [
+            0.3,
+            0.3
+          ]
+        },
+        {
+          "kind": "plane",
+          "name": "layer-3",
+          "at": [
+            0.2302,
+            0.4601,
+            0.2301
+          ],
+          "size": [
+            0.3,
+            0.3
+          ]
+        },
+        {
+          "kind": "plane",
+          "name": "layer-2",
+          "at": [
+            0.2302,
+            0.4601,
+            0.4602
+          ],
+          "size": [
+            0.3,
+            0.3
+          ]
+        },
+        {
+          "kind": "plane",
+          "name": "layer-1",
+          "at": [
+            0.2302,
+            0.4601,
+            0.6903
+          ],
+          "size": [
+            0.3,
+            0.3
+          ]
+        }
+      ],
+      "sketch": {
+        "lines": [
+          [
+            "layer-1.c2",
+            "h"
+          ],
+          [
+            "layer-2.c2",
+            "h"
+          ],
+          [
+            "layer-3.c2",
+            "h"
+          ],
+          [
+            "slot.c2",
+            "h"
+          ],
+          [
+            "layer-4.c2",
+            "h"
+          ],
+          [
+            "slot.centre",
+            "layer-4.centre"
+          ],
+          [
+            "layer-1.c1",
+            "v"
+          ],
+          [
+            "container.o1",
+            "v"
+          ],
+          [
+            "layer-4.c1",
+            "v"
+          ]
+        ],
+        "dots": [
+          "layer-1.c1",
+          "layer-1.c2",
+          "layer-1.c3",
+          "layer-1.c4",
+          "layer-2.c2",
+          "layer-2.c3",
+          "layer-2.c4",
+          "layer-3.c2",
+          "layer-3.c3",
+          "layer-3.c4",
+          "layer-4.c1",
+          "layer-4.c2",
+          "layer-4.c3",
+          "layer-4.c4",
+          "slot.centre",
+          "layer-4.centre"
+        ],
+        "labels": [
+          {
+            "at": [
+              145,
+              192
+            ],
+            "text": "1",
+            "side": "w"
+          },
+          {
+            "at": [
+              145,
+              234
+            ],
+            "text": "2",
+            "side": "w"
+          },
+          {
+            "at": [
+              145,
+              277
+            ],
+            "text": "3",
+            "side": "w"
+          },
+          {
+            "at": [
+              221,
+              363
+            ],
+            "text": "4",
+            "side": "w"
+          },
+          {
+            "at": [
+              318,
+              363
+            ],
+            "text": "*1.6",
+            "side": "e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-layer-apart-corners",
+      "name": "A layer apart, corners",
+      "title": "Provenance",
+      "claim": {
+        "en": "One layer of the stack is set aside; the slot it left stays marked.",
+        "tr": "Yığının bir katmanı kenara alınıyor; bıraktığı yer işaretli kalıyor."
+      },
+      "relation": "set-aside",
+      "family": "box",
+      "space": "iso",
+      "reference": true,
+      "parts": [
+        {
+          "kind": "container",
+          "name": "container",
+          "lines": "ticks"
+        },
+        {
+          "kind": "plane",
+          "name": "slot",
+          "at": [
+            0.2302,
+            0.4601,
+            0
+          ],
+          "size": [
+            0.3,
+            0.3
+          ],
+          "look": "ghost"
+        },
+        {
+          "kind": "plane",
+          "name": "layer-4",
+          "at": [
+            0.71,
+            0.4601,
+            0
+          ],
+          "size": [
+            0.3,
+            0.3
+          ]
+        },
+        {
+          "kind": "plane",
+          "name": "layer-3",
+          "at": [
+            0.2302,
+            0.4601,
+            0.2301
+          ],
+          "size": [
+            0.3,
+            0.3
+          ]
+        },
+        {
+          "kind": "plane",
+          "name": "layer-2",
+          "at": [
+            0.2302,
+            0.4601,
+            0.4602
+          ],
+          "size": [
+            0.3,
+            0.3
+          ]
+        },
+        {
+          "kind": "plane",
+          "name": "layer-1",
+          "at": [
+            0.2302,
+            0.4601,
+            0.6903
+          ],
+          "size": [
+            0.3,
+            0.3
+          ]
+        }
+      ],
+      "sketch": {
+        "lines": [
+          [
+            "layer-1.c2",
+            "h"
+          ],
+          [
+            "layer-2.c2",
+            "h"
+          ],
+          [
+            "layer-3.c2",
+            "h"
+          ],
+          [
+            "slot.c2",
+            "h"
+          ],
+          [
+            "layer-4.c2",
+            "h"
+          ],
+          [
+            "slot.centre",
+            "layer-4.centre"
+          ],
+          [
+            "layer-1.c1",
+            "v"
+          ],
+          [
+            "container.o1",
+            "v"
+          ],
+          [
+            "layer-4.c1",
+            "v"
+          ]
+        ],
+        "dots": [
+          "layer-1.c1",
+          "layer-1.c2",
+          "layer-1.c3",
+          "layer-1.c4",
+          "layer-2.c2",
+          "layer-2.c3",
+          "layer-2.c4",
+          "layer-3.c2",
+          "layer-3.c3",
+          "layer-3.c4",
+          "layer-4.c1",
+          "layer-4.c2",
+          "layer-4.c3",
+          "layer-4.c4",
+          "slot.centre",
+          "layer-4.centre"
+        ],
+        "labels": [
+          {
+            "at": [
+              145,
+              192
+            ],
+            "text": "1",
+            "side": "w"
+          },
+          {
+            "at": [
+              145,
+              234
+            ],
+            "text": "2",
+            "side": "w"
+          },
+          {
+            "at": [
+              145,
+              277
+            ],
+            "text": "3",
+            "side": "w"
+          },
+          {
+            "at": [
+              221,
+              363
+            ],
+            "text": "4",
+            "side": "w"
+          },
+          {
+            "at": [
+              318,
+              363
+            ],
+            "text": "*1.6",
+            "side": "e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-hung-in-a-row",
+      "name": "Hung in a row",
+      "title": "Accountability",
+      "claim": {
+        "en": "Pieces hang from one line at equal steps; the step that is missing stays marked.",
+        "tr": "Parçalar tek bir çizgiden eşit aralıklarla sarkıyor; eksik olan adım işaretli kalıyor."
+      },
+      "relation": "sequence",
+      "family": "box",
+      "space": "iso",
+      "reference": true,
+      "parts": [
+        {
+          "kind": "line",
+          "name": "line",
+          "pts": [
+            [
+              -0.4803,
+              0.1499,
+              0.4605
+            ],
+            [
+              -0.0596,
+              0.1501,
+              0.4605
+            ],
+            [
+              0.3603,
+              0.15,
+              0.4605
+            ],
+            [
+              0.7802,
+              0.15,
+              0.4605
+            ]
+          ]
+        },
+        {
+          "kind": "box",
+          "name": "piece-1",
+          "at": [
+            -0.4803,
+            0.1499,
+            0.0
+          ],
+          "size": 0.2197
+        },
+        {
+          "kind": "box",
+          "name": "piece-2",
+          "at": [
+            -0.0596,
+            0.1501,
+            0.0
+          ],
+          "size": 0.2197
+        },
+        {
+          "kind": "box",
+          "name": "gap",
+          "at": [
+            0.3603,
+            0.15,
+            0.0
+          ],
+          "size": 0.2197,
+          "look": "ghost"
+        },
+        {
+          "kind": "box",
+          "name": "piece-4",
+          "at": [
+            0.7802,
+            0.15,
+            0.0
+          ],
+          "size": 0.2197
+        },
+        {
+          "kind": "link",
+          "name": "hang-1",
+          "from": "line.p1",
+          "to": "piece-1.top"
+        },
+        {
+          "kind": "link",
+          "name": "hang-2",
+          "from": "line.p2",
+          "to": "piece-2.top"
+        },
+        {
+          "kind": "link",
+          "name": "hang-4",
+          "from": "line.p4",
+          "to": "piece-4.top"
+        }
+      ],
+      "sketch": {
+        "lines": [
+          [
+            "line.p1",
+            "line.p4"
+          ],
+          [
+            "piece-1.near",
+            "piece-4.near"
+          ],
+          [
+            "piece-1.o4",
+            "piece-4.o4"
+          ],
+          [
+            "piece-1.top",
+            "v"
+          ],
+          [
+            "piece-2.top",
+            "v"
+          ],
+          [
+            "gap.top",
+            "v"
+          ],
+          [
+            "piece-4.top",
+            "v"
+          ],
+          [
+            "line.p1",
+            "h"
+          ]
+        ],
+        "dots": [
+          "line.p1",
+          "line.p2",
+          "line.p3",
+          "line.p4",
+          "piece-1.o1",
+          "piece-1.o2",
+          "piece-1.o4",
+          "piece-1.o5",
+          "piece-1.o6",
+          "piece-1.near",
+          "piece-2.o1",
+          "piece-2.o2",
+          "piece-2.o3",
+          "piece-2.o4",
+          "piece-2.o5",
+          "piece-2.o6",
+          "piece-2.near",
+          "piece-4.o1",
+          "piece-4.o2",
+          "piece-4.o3",
+          "piece-4.o4",
+          "piece-4.o5",
+          "piece-4.o6",
+          "piece-4.near"
+        ],
+        "labels": [
+          {
+            "at": [
+              131,
+              141
+            ],
+            "text": "0",
+            "side": "e"
+          },
+          {
+            "at": [
+              198,
+              179.5
+            ],
+            "text": "*1",
+            "side": "e"
+          },
+          {
+            "at": [
+              264,
+              217.5
+            ],
+            "text": "*2",
+            "side": "e"
+          },
+          {
+            "at": [
+              331,
+              256
+            ],
+            "text": "*3",
+            "side": "e"
+          },
+          {
+            "at": [
+              163,
+              160
+            ],
+            "text": "30°",
+            "side": "e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-two-circles",
+      "name": "Two circles",
+      "title": "Moderation",
+      "claim": {
+        "en": "Two equal areas overlap; what they share is marked between them.",
+        "tr": "İki eşit alan üst üste biniyor; paylaştıkları kısım aralarında işaretli."
+      },
+      "relation": "overlap",
+      "family": "flat",
+      "space": "flat",
+      "reference": true,
+      "parts": [
+        {
+          "kind": "ring",
+          "name": "first",
+          "at": [
+            172,
+            263.5
+          ],
+          "r": 118,
+          "role": "face"
+        },
+        {
+          "kind": "ring",
+          "name": "second",
+          "at": [
+            288,
+            263.5
+          ],
+          "r": 118,
+          "role": "pale"
+        },
+        {
+          "kind": "ring",
+          "name": "shared",
+          "at": [
+            230,
+            263.5
+          ],
+          "r": [
+            36,
+            78
+          ],
+          "role": "dotted"
+        },
+        {
+          "kind": "marker",
+          "name": "source",
+          "at": [
+            118.9,
+            263.5
+          ],
+          "type": "source"
+        },
+        {
+          "kind": "marker",
+          "name": "target",
+          "at": [
+            345.1,
+            263.5
+          ],
+          "type": "target"
+        },
+        {
+          "kind": "link",
+          "name": "between",
+          "from": "source.at",
+          "to": [
+            340,
+            263.5
+          ]
+        }
+      ],
+      "sketch": {
+        "lines": [
+          [
+            "target.at",
+            "h"
+          ],
+          [
+            "first.top",
+            "v"
+          ],
+          [
+            "shared.top",
+            "v"
+          ],
+          [
+            "second.top",
+            "v"
+          ],
+          [
+            "first.centre",
+            "first@60.56"
+          ],
+          [
+            "first.centre",
+            "first@-60.56"
+          ],
+          [
+            "second.centre",
+            "first@60.56"
+          ],
+          [
+            "second.centre",
+            "first@-60.56"
+          ],
+          [
+            "second.top",
+            "h"
+          ],
+          [
+            "second.bottom",
+            "h"
+          ],
+          [
+            "first.left",
+            "v"
+          ],
+          [
+            "second.right",
+            "v"
+          ]
+        ],
+        "dots": [
+          "first.centre",
+          "second.centre",
+          "first@60.56",
+          "first@-60.56",
+          "first.left",
+          "first.top",
+          "first.bottom",
+          "second.top",
+          "second.bottom",
+          "second.right"
+        ],
+        "labels": [
+          {
+            "at": [
+              173,
+              136.5
+            ],
+            "text": "*1",
+            "side": "e"
+          },
+          {
+            "at": [
+              289,
+              136.5
+            ],
+            "text": "*1",
+            "side": "e"
+          },
+          {
+            "at": [
+              245,
+              390.5
+            ],
+            "text": "61°",
+            "side": "e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-behind-the-slab-corners",
+      "name": "Behind the slab, corners",
+      "title": "Provenance",
+      "claim": {
+        "en": "A block stands before a slab; the place it came from is still marked behind it.",
+        "tr": "Bir blok levhanın önünde duruyor; geldiği yer arkada hâlâ işaretli."
+      },
+      "relation": "moved-out",
+      "family": "box",
+      "space": "iso",
+      "reference": true,
+      "parts": [
+        {
+          "kind": "container",
+          "name": "container",
+          "lines": "ticks"
+        },
+        {
+          "kind": "box",
+          "name": "was",
+          "at": [
+            0.0702,
+            -0.3101,
+            0
+          ],
+          "size": 0.2203,
+          "look": "ghost"
+        },
+        {
+          "kind": "box",
+          "name": "slab",
+          "at": [
+            -0.1299,
+            -0.1497,
+            -0.1998
+          ],
+          "size": [
+            0.5402,
+            0.08,
+            0.3997
+          ]
+        },
+        {
+          "kind": "box",
+          "name": "block",
+          "at": [
+            0.0698,
+            0.35,
+            0
+          ],
+          "size": 0.2203
+        }
+      ],
+      "sketch": {
+        "lines": [
+          [
+            "block.near",
+            "was.near"
+          ],
+          [
+            "slab.o6",
+            "slab.near"
+          ],
+          [
+            "slab.o5",
+            "slab.o4"
+          ],
+          [
+            "block.top",
+            "v"
+          ],
+          [
+            "container.o1",
+            "v"
+          ],
+          [
+            "was.top",
+            "v"
+          ],
+          [
+            "container.centre",
+            "h"
+          ]
+        ],
+        "dots": [
+          "block.o1",
+          "block.o2",
+          "block.o3",
+          "block.o4",
+          "block.o5",
+          "block.o6",
+          "block.near",
+          "was.near",
+          "slab.o6",
+          "slab.o1",
+          "slab.o2",
+          "slab.near",
+          "slab.o3",
+          "slab.o4"
+        ],
+        "labels": [
+          {
+            "at": [
+              150,
+              302
+            ],
+            "text": "*1",
+            "side": "w"
+          },
+          {
+            "at": [
+              283,
+              322
+            ],
+            "text": "*2.5",
+            "side": "e"
+          },
+          {
+            "at": [
+              291,
+              195
+            ],
+            "text": "*3",
+            "side": "e"
+          },
+          {
+            "at": [
+              345,
+              252
+            ],
+            "text": "30°",
+            "side": "e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-behind-the-slab-box",
+      "name": "Behind the slab",
+      "title": "Provenance",
+      "claim": {
+        "en": "A block stands before a slab; the place it came from is still marked behind it.",
+        "tr": "Bir blok levhanın önünde duruyor; geldiği yer arkada hâlâ işaretli."
+      },
+      "relation": "moved-out",
+      "family": "box",
+      "space": "iso",
+      "reference": true,
+      "parts": [
+        {
+          "kind": "container",
+          "name": "container",
+          "lines": "box"
+        },
+        {
+          "kind": "box",
+          "name": "was",
+          "at": [
+            0.0702,
+            -0.3101,
+            0
+          ],
+          "size": 0.2203,
+          "look": "ghost"
+        },
+        {
+          "kind": "box",
+          "name": "slab",
+          "at": [
+            -0.1299,
+            -0.1497,
+            -0.1998
+          ],
+          "size": [
+            0.5402,
+            0.08,
+            0.3997
+          ]
+        },
+        {
+          "kind": "box",
+          "name": "block",
+          "at": [
+            0.0698,
+            0.35,
+            0
+          ],
+          "size": 0.2203
+        }
+      ],
+      "sketch": {
+        "lines": [
+          [
+            "block.near",
+            "was.near"
+          ],
+          [
+            "slab.o6",
+            "slab.near"
+          ],
+          [
+            "slab.o5",
+            "slab.o4"
+          ],
+          [
+            "block.top",
+            "v"
+          ],
+          [
+            "container.o1",
+            "v"
+          ],
+          [
+            "was.top",
+            "v"
+          ],
+          [
+            "container.centre",
+            "h"
+          ]
+        ],
+        "dots": [
+          "block.o1",
+          "block.o2",
+          "block.o3",
+          "block.o4",
+          "block.o5",
+          "block.o6",
+          "block.near",
+          "was.near",
+          "slab.o6",
+          "slab.o1",
+          "slab.o2",
+          "slab.near",
+          "slab.o3",
+          "slab.o4"
+        ],
+        "labels": [
+          {
+            "at": [
+              150,
+              302
+            ],
+            "text": "*1",
+            "side": "w"
+          },
+          {
+            "at": [
+              283,
+              322
+            ],
+            "text": "*2.5",
+            "side": "e"
+          },
+          {
+            "at": [
+              291,
+              195
+            ],
+            "text": "*3",
+            "side": "e"
+          },
+          {
+            "at": [
+              345,
+              252
+            ],
+            "text": "30°",
+            "side": "e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-gates-in-a-row",
+      "name": "Gates in a row",
+      "title": "Accountability",
+      "claim": {
+        "en": "The audio piece passes through two control surfaces in a row; the opening marks the checkpoint.",
+        "tr": "Ses parçası art arda duran iki kontrol yüzeyinden geçiyor; açıklık denetim noktasını gösteriyor."
+      },
+      "relation": "sequence",
+      "family": "box",
+      "space": "iso",
+      "reference": true,
+      "parts": [
+        {
+          "kind": "container",
+          "name": "container"
+        },
+        {
+          "kind": "gate",
+          "name": "gate-1",
+          "at": [
+            -0.189,
+            0,
+            -0.009
+          ],
+          "size": [
+            0.672,
+            0.626
+          ],
+          "opening": [
+            0.336,
+            0.305
+          ],
+          "drop": 0.015
+        },
+        {
+          "kind": "gate",
+          "name": "gate-2",
+          "at": [
+            0.155,
+            0,
+            -0.009
+          ],
+          "size": [
+            0.672,
+            0.626
+          ],
+          "opening": [
+            0.336,
+            0.305
+          ],
+          "drop": 0.015
+        },
+        {
+          "kind": "box",
+          "name": "piece",
+          "at": [
+            0.384104,
+            0,
+            -0.024
+          ],
+          "size": 0.191
+        }
+      ],
+      "sketch": {
+        "lines": [
+          [
+            "gate-1.opening",
+            "gate-2.opening"
+          ],
+          [
+            "gate-1.c1",
+            "gate-2.c1"
+          ],
+          [
+            "gate-1.c3",
+            "gate-2.c3"
+          ],
+          [
+            "gate-1.c2",
+            "v"
+          ],
+          [
+            "gate-2.c4",
+            "v"
+          ]
+        ],
+        "dots": [
+          "gate-1.c*",
+          "gate-2.c*",
+          "gate-1.h*",
+          "gate-2.h*",
+          "piece.o*",
+          "piece.near"
+        ],
+        "labels": [
+          {
+            "at": "gate-1.c1",
+            "text": "1",
+            "side": "n"
+          },
+          {
+            "at": "gate-2.c1",
+            "text": "2",
+            "side": "n"
+          },
+          {
+            "at": "gate-1.c3",
+            "text": "*2",
+            "side": "sw"
+          },
+          {
+            "at": "piece.o4",
+            "text": "30°",
+            "side": "se"
+          }
+        ]
+      }
     },
     {
       "id": "ref-matched-records",
@@ -85,36 +2291,294 @@
       "family": "sphere",
       "space": "globe",
       "reference": true,
-      "view": { "origin": [230.61, 259.05], "focal": 836.2, "roll": 17.97, "tilt": 17.1 },
+      "view": {
+        "origin": [
+          230.61,
+          259.05
+        ],
+        "focal": 836.2,
+        "roll": 17.97,
+        "tilt": 17.1
+      },
       "parts": [
-        { "kind": "globe", "name": "a", "at": [154.2, 263.5], "r": 101.5, "lats": [-34.06, 0, 34.06], "count": 3, "step": 63.17, "turn": -22.09 },
-        { "kind": "globe", "name": "b", "at": [342.3, 250.1], "r": 65, "lats": [-34.06, 0, 34.06], "count": 3, "step": 63.17, "turn": -22.09 },
-        { "kind": "link", "name": "match", "from": "a@14.75,30.67", "to": "b@14.75,30.67", "bow": 0.1637 },
-        { "kind": "marker", "name": "source", "at": "a@14.75,30.67", "type": "source" },
-        { "kind": "marker", "name": "target", "at": "b@14.75,30.67", "type": "target" }
-      ]
+        {
+          "kind": "globe",
+          "name": "a",
+          "at": [
+            154.2,
+            263.5
+          ],
+          "r": 101.5,
+          "lats": [
+            -34.06,
+            0,
+            34.06
+          ],
+          "count": 3,
+          "step": 63.17,
+          "turn": -22.09
+        },
+        {
+          "kind": "globe",
+          "name": "b",
+          "at": [
+            342.3,
+            250.1
+          ],
+          "r": 65,
+          "lats": [
+            -34.06,
+            0,
+            34.06
+          ],
+          "count": 3,
+          "step": 63.17,
+          "turn": -22.09
+        },
+        {
+          "kind": "link",
+          "name": "match",
+          "from": "a@14.75,30.67",
+          "to": "b@14.75,30.67",
+          "bow": 0.1637
+        },
+        {
+          "kind": "marker",
+          "name": "source",
+          "at": "a@14.75,30.67",
+          "type": "source"
+        },
+        {
+          "kind": "marker",
+          "name": "target",
+          "at": "b@14.75,30.67",
+          "type": "target"
+        }
+      ],
+      "sketch": {
+        "lines": [
+          [
+            "a.centre",
+            "b.centre"
+          ],
+          [
+            "a.centre",
+            "v"
+          ],
+          [
+            "b.centre",
+            "v"
+          ],
+          [
+            "a.top",
+            "h"
+          ],
+          [
+            "a.bottom",
+            "h"
+          ],
+          [
+            "b.top",
+            "h"
+          ],
+          [
+            "b.bottom",
+            "h"
+          ]
+        ],
+        "dots": [
+          "a.centre",
+          "b.centre",
+          "a.top",
+          "a.bottom",
+          "b.top",
+          "b.bottom"
+        ],
+        "labels": [
+          {
+            "at": "a.top",
+            "text": "*1",
+            "side": "nw"
+          },
+          {
+            "at": "b.top",
+            "text": "*0.64",
+            "side": "ne"
+          },
+          {
+            "at": "a.left",
+            "text": "4°",
+            "side": "sw"
+          }
+        ]
+      }
     },
     {
-      "id": "ref-crossing-controls",
-      "name": "Crossing controls",
+      "id": "ref-shared-source",
+      "name": "Shared source",
       "title": "Accountability",
       "claim": {
-        "en": "Two independent controls cross at one marked point.",
-        "tr": "İki bağımsız kontrol işaretli tek noktada kesişiyor."
+        "en": "Three separate versions link back to the same source point.",
+        "tr": "Üç ayrı sürüm aynı kaynak noktasına geri bağlanıyor."
       },
-      "relation": "cross",
-      "family": "sphere",
-      "space": "globe",
+      "relation": "trace-back",
+      "family": "box",
+      "space": "iso",
       "reference": true,
-      "view": { "origin": [230.8, 285.7], "focal": 1029, "roll": 18, "tilt": 15 },
+      "allow": [
+        [
+          "core-edge-3",
+          "container-front-edge-1"
+        ]
+      ],
       "parts": [
-        { "kind": "globe", "name": "s", "at": [230.8, 285.7], "r": 157.9, "lines": "fine", "turn": 17.5 },
-        { "kind": "orbit", "name": "orbit-1", "on": "s", "r": 1.1433, "through": [10, 40], "turn": 0 },
-        { "kind": "orbit", "name": "orbit-2", "on": "s", "r": 1.1433, "through": [10, 40], "turn": 45.82 },
-        { "kind": "link", "name": "drop", "from": "s@10,40", "to": "s@10,40,1.1433" },
-        { "kind": "marker", "name": "source", "at": "s@10,40,1.1433", "type": "source" },
-        { "kind": "note", "name": "note", "at": "s@10,40,1.1433", "lines": [["Accuracy:", "99.9%"], ["Response:", "< 5 mins"], ["Incidents:", "0"]] }
-      ]
+        {
+          "kind": "container",
+          "name": "container"
+        },
+        {
+          "kind": "box",
+          "name": "core",
+          "at": [
+            0,
+            0,
+            -0.322
+          ],
+          "size": 0.288
+        },
+        {
+          "kind": "marker",
+          "name": "source",
+          "at": "core.top",
+          "type": "grid"
+        },
+        {
+          "kind": "link",
+          "name": "link-1",
+          "from": [
+            -0.144,
+            0.053,
+            0.4
+          ],
+          "to": "core.top"
+        },
+        {
+          "kind": "link",
+          "name": "link-2",
+          "from": [
+            0.288,
+            -0.202,
+            0.3
+          ],
+          "to": "core.top"
+        },
+        {
+          "kind": "link",
+          "name": "link-3",
+          "from": [
+            -0.093,
+            0.072,
+            0.05
+          ],
+          "to": "core.top"
+        },
+        {
+          "kind": "plane",
+          "name": "surface-1",
+          "at": [
+            -0.169,
+            -0.005,
+            0.4
+          ],
+          "size": [
+            0.262,
+            0.245
+          ]
+        },
+        {
+          "kind": "plane",
+          "name": "surface-2",
+          "at": [
+            0.263,
+            -0.26,
+            0.3
+          ],
+          "size": [
+            0.262,
+            0.245
+          ]
+        },
+        {
+          "kind": "plane",
+          "name": "surface-3",
+          "at": [
+            -0.118,
+            0.014,
+            0.05
+          ],
+          "size": [
+            0.262,
+            0.245
+          ]
+        }
+      ],
+      "sketch": {
+        "lines": [
+          [
+            "core.top",
+            "v"
+          ],
+          [
+            "core.top",
+            30
+          ],
+          [
+            "core.top",
+            -30
+          ],
+          [
+            "surface-1.centre",
+            "h"
+          ],
+          [
+            "surface-2.centre",
+            "h"
+          ],
+          [
+            "surface-3.centre",
+            "h"
+          ]
+        ],
+        "dots": [
+          "core.o*",
+          "core.top",
+          "surface-1.centre",
+          "surface-2.centre",
+          "surface-3.centre"
+        ],
+        "labels": [
+          {
+            "at": "surface-1.c4",
+            "text": "1",
+            "side": "w"
+          },
+          {
+            "at": "surface-2.c2",
+            "text": "2",
+            "side": "e"
+          },
+          {
+            "at": "surface-3.c4",
+            "text": "3",
+            "side": "w"
+          },
+          {
+            "at": "core.o3",
+            "text": "30°",
+            "side": "se"
+          }
+        ]
+      }
     }
   ]
 }
