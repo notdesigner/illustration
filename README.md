@@ -1,6 +1,7 @@
 # Illustration
 
-A skill for coding assistants that draws line illustrations in one fixed drawing language. You give a
+A skill for coding assistants that draws line illustrations in one fixed drawing language, in a researchy
+look: thin construction lines through the figure, dots on its corners, small numbers that measure it. You give a
 title and a count ("Provenance için 10 tane yap"); the assistant works out what the thing does, plans
 what each drawing says, writes it as a scene of named parts, and a fixed renderer turns
 each scene into an SVG. Add a Figma link and the set also lands on a page named **Result** in that file,
